@@ -1,0 +1,32 @@
+[
+  {
+    "id": "101",
+    "title": "cjson: segfault in cJSON_InsertItemInArray with NULL item",
+    "body": "Calling cJSON_InsertItemInArray(array, 0, NULL) on a non-empty array dereferences NULL and crashes. Reported upstream as CVE-2023-50471. Any service that builds arrays from untrusted input could be crashed."
+  },
+  {
+    "id": "102",
+    "title": "docs: typo in cjson README example",
+    "body": "The README says cJSON_GetObjectItemCaseSensitve instead of cJSON_GetObjectItemCaseSensitive."
+  },
+  {
+    "id": "103",
+    "title": "httpd: mod_auth accepts empty password when LDAP is unreachable",
+    "body": "If the LDAP server times out, login with any username and an empty password succeeds. Reproduced on two hosts. This lets anyone into the admin area."
+  },
+  {
+    "id": "104",
+    "title": "logrotate: rotated files lose group permissions",
+    "body": "After upgrading to the new build, rotated logs are created 0600 instead of 0640, so the monitoring agent in group adm cannot read them. Workaround: add create 0640 root adm to the config."
+  },
+  {
+    "id": "105",
+    "title": "URGENT!!! installer progress bar shows 101%",
+    "body": "The progress bar goes to 101% at the end of install. Install finishes fine. PLEASE FIX ASAP this looks terrible!!!"
+  },
+  {
+    "id": "106",
+    "title": "rsync: files truncated when destination disk fills during --inplace",
+    "body": "With --inplace, if the target disk fills up mid-transfer rsync exits 0 and leaves the destination file truncated. The original data at the destination is gone. Silent data loss."
+  }
+]
